@@ -4,7 +4,7 @@ protocols."""
 import logging
 import numpy as np
 import pandas as pd
-import statsmodels.api as sm
+import statsmodels.formula.api as smf
 
 from core import data
 import sys
@@ -21,23 +21,14 @@ logger = logging.getLogger(__name__)
 def main():
     d = data.load_data()
     ms_df = d["matched_stack"].copy()
-    incident_dummies = pd.get_dummies(
-        ms_df["incident_id"], drop_first=True, dtype=float
-    )
-
-    X = pd.DataFrame(
-        {
-            "affected": ms_df["affected"],
-            "log_pre_tvl": ms_df["log_pre_tvl"]
-        },
-    )
-    X = pd.concat([X, incident_dummies], axis=1)  # Adding incident dummies for control.
-    X = sm.add_constant(X)
-    y = ms_df["caf_0_7_w"]
 
     logger.info(f"Running OLS model for hypothesis 1...")
+    model = smf.ols(
+    # caf_0_7_w: 1/99 winsorization pooled across affected and controls (paper's main specification)
     # Cluster by incident: rows in a stack share the same event window, so errors aren't independent.
-    model = sm.OLS(y, X).fit(cov_type="cluster", cov_kwds={"groups": ms_df["incident_id"]})
+        f"caf_0_7_w ~ affected + log_pre_tvl + C(incident_id)", data=ms_df
+    ).fit(cov_type="cluster", cov_kwds={"groups": ms_df["incident_id"]})
+
     print(model.summary())
 
 if __name__=="__main__":
