@@ -45,7 +45,7 @@ O objetivo do projeto é reproduzir, por meio de modelos de regressão (OLS com 
 Certifique-se de ter o **Python 3.10+** instalado junto com as bibliotecas utilizadas nos scripts:
 
 ```bash
-pip install pandas numpy statsmodels pytest
+pip install requirements.txt
 ```
 
 ### 2. Rodando os modelos de cada hipótese
