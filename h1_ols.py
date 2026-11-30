@@ -2,12 +2,9 @@
 """H1: Following an exploit, affected protocols experience more negative price-neutral liquidity changes than matched non-exploited
 protocols."""
 import logging
-import numpy as np
-import pandas as pd
 import statsmodels.formula.api as smf
 
 from core import data
-import sys
 
 logging.basicConfig(
     level=logging.INFO,

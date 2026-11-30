@@ -20,6 +20,7 @@ def load() -> dict[str, pd.DataFrame]:
     fca_df = fca_raw_df[ (fca_raw_df["flow_obs_share_180"] >= .5) & (fca_raw_df["pnr180_raw"].notna()) ].copy()
     logger.info("flow_coverage_audit: kept %d of %d rows", len(fca_df), len(fca_raw_df))
 
+    # Expected shapes from the replication (Table 1, Table 2, Table A.6).
     assert ms_df["incident_id"].nunique() == 133
     assert msv2_df["incident_id"].nunique() == 78
     assert (fca_df["affected"].sum(), (1 - fca_df["affected"]).sum()) == (136, 1586)

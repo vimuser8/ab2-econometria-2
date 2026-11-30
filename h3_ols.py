@@ -1,12 +1,9 @@
 #!/usr/bin/env python3
 """H3: Short-run price-neutral liquidity impairment increases with exploit severity relative to pre-event TVL."""
 import logging
-import numpy as np
-import pandas as pd
 import statsmodels.formula.api as smf
 
 from core import data
-import sys
 
 logging.basicConfig(
     level=logging.INFO,

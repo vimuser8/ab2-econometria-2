@@ -1,12 +1,9 @@
 #!/usr/bin/env python3
 """H2: At 180 days, exploited protocols are less likely to recover and more likely to remain severely impaired than matched controls."""
 import logging
-import numpy as np
-import pandas as pd
 import statsmodels.formula.api as smf
 
 from core import data
-import sys
 
 logging.basicConfig(
     level=logging.INFO,

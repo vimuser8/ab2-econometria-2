@@ -1,12 +1,9 @@
 #!/usr/bin/env python3
 """H4: Average short-run price-neutral liquidity spillovers to matched peers are economically small."""
 import logging
-import numpy as np
-import pandas as pd
 import statsmodels.formula.api as smf
 
 from core import data
-import sys
 
 logging.basicConfig(
     level=logging.INFO,
