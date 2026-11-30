@@ -25,6 +25,7 @@ O objetivo do projeto é reproduzir, por meio de modelos de regressão (OLS com 
 ├── h2_ols.py              # Hipótese 2: Recuperação e comprometimento severo em 180 dias
 ├── h3_ols.py              # Hipótese 3: Relação entre severidade do ataque e perda de liquidez
 ├── h4_ols.py              # Hipótese 4: Efeitos de transbordamento (spillovers) em pares pareados
+├── requirements.txt       # Bibliotecas utilizadas
 └── README.md
 ```
 
