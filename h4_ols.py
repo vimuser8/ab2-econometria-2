@@ -19,12 +19,6 @@ logger = logging.getLogger(__name__)
 def main():
     d = data.load()
     msv2_df = d["matched_stack_v2"].copy()
-    # Table A.6 (Appendix E) notes: "each group winsorized at 1/99" -> clip within affected/control, not pooled
-    # Main regressions (H1, H3) use pooled 1/99 winsorization (the *_w columns); only A.6 is within group.
-    msv2_df["y"] = msv2_df.groupby("affected")["caf_0_7"].transform(
-        lambda s: s.clip(*s.quantile([.01, .99]))
-    )
-
     peers = msv2_df[msv2_df["affected"] == 0]
 
     logger.info(f"Running OLS models for hypothesis 4...")
