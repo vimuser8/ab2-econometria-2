@@ -19,7 +19,7 @@ def main():
     d = data.load()
     fca_df = d["flow_coverage_audit"].copy()
 
-    logger.info(f"Running OLS models for Hypothesis 2...")
+    logger.info(f"Running OLS models for hypothesis 2...")
     for y in ("recovered180", "severe180"):
         model = smf.ols(
             f"{y} ~ affected + log_pre_tvl + C(incident_id)", data=fca_df

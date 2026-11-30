@@ -37,5 +37,4 @@ def test_h1_affected_coefficient_across_samples(sample_name, h, expected):
         "y ~ affected + log_pre_tvl + C(incident_id)", data=df
     ).fit(cov_type="cluster", cov_kwds={"groups": df["incident_id"]})
 
-    if expected is not None:
-        assert model.params["affected"] == pytest.approx(expected, abs=1e-3)
+    assert model.params["affected"] == pytest.approx(expected, abs=1e-3)

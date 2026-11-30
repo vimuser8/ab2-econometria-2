@@ -8,9 +8,8 @@ from core import data
     "interaction, expected",
     [
         ("affected:sev_cap", -0.365),
-        # Add expected coefficients for the other severity specs if asserting:
-        ("affected:log_sev", None),
-        ("affected:severity_frac", None),
+        ("affected:log_sev", -0.397),
+        ("affected:severity_frac", -0.202),
     ],
 )
 def test_h3_severity_interaction_matches_table_a15(interaction, expected):

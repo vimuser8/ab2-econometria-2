@@ -16,7 +16,7 @@ logging.basicConfig(
 
 logger = logging.getLogger(__name__)
 
-def main():  # TODO add Core established protocol (ss: 78/78/71?)
+def main():
     d = data.load()
     samples = {"expanded": d["matched_stack"], "core": d["matched_stack_v2"]}
 
