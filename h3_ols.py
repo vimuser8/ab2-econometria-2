@@ -18,7 +18,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 def main():
-    d = data.load_data()
+    d = data.load()
     ms_df = d["matched_stack"].copy()
     ms_df["sev_cap"] = ms_df["severity_frac"].clip(upper=1)
 

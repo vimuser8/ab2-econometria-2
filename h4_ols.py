@@ -18,8 +18,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 def main():
-    d = data.load_data()
-
+    d = data.load()
     msv2_df = d["matched_stack_v2"].copy()
     # Table A.6 (Appendix E) notes: "each group winsorized at 1/99" -> clip within affected/control, not pooled
     # Main regressions (H1, H3) use pooled 1/99 winsorization (the *_w columns); only A.6 is within group.

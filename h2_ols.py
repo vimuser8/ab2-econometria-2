@@ -18,11 +18,11 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 def main():
-    d = data.load_data()
+    d = data.load()
     fca_df = d["flow_coverage_audit"].copy()
 
-    """A protocol is recovered at PNR₁₈₀ ≥ 0.80, severely impaired at
-    PNR₁₈₀ ≤ 0.20, and scarred otherwise."""
+    """The article notes: A protocol is recovered at PNR₁₈₀ ≥ 0.80, severely
+    impaired at PNR₁₈₀ ≤ 0.20, and scarred otherwise."""
     fca_df["recovered180"] = (fca_df["pnr180_raw"] >= .8).astype(float)
     fca_df["severe180"] = (fca_df["pnr180_raw"] <= .2).astype(float)
 

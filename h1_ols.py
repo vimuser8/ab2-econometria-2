@@ -19,7 +19,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 def main():
-    d = data.load_data()
+    d = data.load()
     ms_df = d["matched_stack"].copy()
 
     logger.info(f"Running OLS model for hypothesis 1...")
