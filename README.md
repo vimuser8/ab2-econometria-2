@@ -19,7 +19,7 @@ O objetivo do projeto é reproduzir, por meio de modelos de regressão (OLS com 
 │   ├── test_data.py
 │   ├── test_h1_ols.py
 │   ├── test_h2_ols.py
-│   └── test_h3_ols.py
+│   ├── test_h3_ols.py
 |   └── test_h4_ols.py
 ├── h1_ols.py              # Hipótese 1: Perda imediata e acumulada de liquidez (7, 30 e 90 dias)
 ├── h2_ols.py              # Hipótese 2: Recuperação e comprometimento severo em 180 dias
