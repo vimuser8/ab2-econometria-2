@@ -1,1 +1,0 @@
-# ab2-econometria-2
