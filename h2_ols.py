@@ -5,6 +5,7 @@ import statsmodels.formula.api as smf
 
 from core import data
 
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s | %(levelname)s | %(message)s",

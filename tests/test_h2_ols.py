@@ -1,6 +1,8 @@
 import pytest
 import statsmodels.formula.api as smf
+
 from core import data
+
 
 def test_h2_day180_risk_differences():
     fca_df = data.load()["flow_coverage_audit"].copy()
@@ -18,4 +20,3 @@ def test_h2_day180_risk_differences():
         ).fit(cov_type="cluster", cov_kwds={"groups": fca_df["incident_id"]})
 
         assert model.params["affected"] == pytest.approx(beta, abs=1e-3)
-

@@ -5,6 +5,7 @@ import statsmodels.formula.api as smf
 
 from core import data
 
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s | %(levelname)s | %(message)s",
@@ -26,6 +27,7 @@ def main():
     ).fit(cov_type="cluster", cov_kwds={"groups": ms_df["incident_id"]})
 
     print(model.summary())
+
 
 if __name__=="__main__":
     main()

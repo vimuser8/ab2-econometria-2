@@ -3,6 +3,7 @@ import statsmodels.formula.api as smf
 
 from core import data
 
+
 def test_h4_peer_mean_matches_table_a6():
     msv2_df = data.load()["matched_stack_v2"].copy()  # core sample
 
@@ -19,4 +20,3 @@ def test_h4_peer_mean_matches_table_a6():
 
     # Equivalence within the pre-specified ±5 pp band
     assert lo > -0.05 and hi < 0.05
-

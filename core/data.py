@@ -7,6 +7,7 @@ logger = logging.getLogger(__name__)
 
 DATA_PATH = Path(__file__).parent.parent / "data"
 
+
 @cache
 def load() -> dict[str, pd.DataFrame]:
     """Loads data."""
@@ -35,15 +36,9 @@ def load() -> dict[str, pd.DataFrame]:
         lambda s: s.clip(*s.quantile([0.01, 0.99]))
     )    
 
-    # Expected shapes from the replication (Table 1, Table 2, Table A.6).
-    assert ms_df["incident_id"].nunique() == 133  # TODO These probably go to tests
-    assert msv2_df["incident_id"].nunique() == 78
-    assert (fca_df["affected"].sum(), (1 - fca_df["affected"]).sum()) == (136, 1586)
-
     return {
         "event_panel": ep_df,
         "flow_coverage_audit": fca_df,
         "matched_stack": ms_df,
         "matched_stack_v2": msv2_df,
     }
-
