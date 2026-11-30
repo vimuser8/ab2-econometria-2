@@ -17,7 +17,6 @@ logger = logging.getLogger(__name__)
 def main():
     d = data.load()
     ms_df = d["matched_stack"].copy()
-    ms_df["sev_cap"] = ms_df["severity_frac"].clip(upper=1)
 
     logger.info(f"Running OLS model for hypothesis 3...")
     model = smf.ols( 
