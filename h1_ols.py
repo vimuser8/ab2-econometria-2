@@ -16,18 +16,32 @@ logging.basicConfig(
 
 logger = logging.getLogger(__name__)
 
-def main():
+def main():  # TODO add Core established protocol (ss: 78/78/71?)
     d = data.load()
-    ms_df = d["matched_stack"].copy()
+    samples = {"expanded": d["matched_stack"], "core": d["matched_stack_v2"]}
 
-    logger.info(f"Running OLS model for hypothesis 1...")
-    model = smf.ols(
-    # caf_0_7_w: 1/99 winsorization pooled across affected and controls (paper's main specification)
-    # Cluster by incident: rows in a stack share the same event window, so errors aren't independent.
-        f"caf_0_7_w ~ affected + log_pre_tvl + C(incident_id)", data=ms_df
-    ).fit(cov_type="cluster", cov_kwds={"groups": ms_df["incident_id"]})
+    logger.info("Running OLS models for hypothesis 1...")
+    for name, ms_df in samples.items():
+        for h in (7, 30, 90):
+            if h == 90:
+                # Table 1 notes: right-censored incidents dropped (133 -> 125, 78 -> 71)
+                df = ms_df[ms_df["analytic90"]].copy()
+                # Winsorize 1/99 within the day-90 sample (reproduces core -29.2)
+                df["y"] = df["caf_0_90"].clip(*df["caf_0_90"].quantile([0.01, 0.99]))
+            else:
+                 # caf_0_{h}_w: 1/99 winsorization pooled across affected and controls 
+                df = ms_df.assign(y=ms_df[f"caf_0_{h}_w"])
 
-    print(model.summary())
+            # Cluster by incident: rows in a stack share the same event window
+            model = smf.ols(
+                "y ~ affected + log_pre_tvl + C(incident_id)", data=df
+            ).fit(cov_type="cluster", cov_kwds={"groups": df["incident_id"]})
+
+            logger.info(
+                "%s CAF[0,%d]: n=%d coef=%.4f se=%.4f p=%.2g R²=%.4f Adj. R²=%.4f",
+                name, h, df["incident_id"].nunique(), model.params["affected"],
+                model.bse["affected"], model.pvalues["affected"], model.rsquared, model.rsquared_adj
+            )
 
 
 if __name__=="__main__":

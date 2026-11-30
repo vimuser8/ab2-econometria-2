@@ -19,14 +19,21 @@ def main():
     d = data.load()
     ms_df = d["matched_stack"].copy()
 
-    logger.info(f"Running OLS model for hypothesis 3...")
-    model = smf.ols( 
-    # caf_0_7_w: 1/99 winsorization pooled across affected and controls (paper's main specification)
-    # Cluster by incident: rows in a stack share the same event window, so errors aren't independent.
-        f"caf_0_7_w ~ affected + affected:sev_cap + log_pre_tvl + C(incident_id)", data=ms_df
-    ).fit(cov_type="cluster", cov_kwds={"groups": ms_df["incident_id"]})
+    logger.info(f"Running OLS models for hypothesis 3...")
 
-    print(model.summary())
+    for X in ("affected:sev_cap", "affected:log_sev", "affected:severity_frac"):
+        model = smf.ols( 
+        # caf_0_7_w: 1/99 winsorization pooled across affected and controls (paper's main specification)
+        # Cluster by incident: rows in a stack share the same event window, so errors aren't independent.
+            f"caf_0_7_w ~ affected + {X} + log_pre_tvl + C(incident_id)", data=ms_df
+        ).fit(cov_type="cluster", cov_kwds={"groups": ms_df["incident_id"]})
+
+        logger.info(
+            "%s: n=%d coef=%.4f se=%.4f p=%.2g R²=%.4f Adj. R²=%.4f",
+            X, ms_df["incident_id"].nunique(), model.params[X],
+            model.bse[X], model.pvalues[X], model.rsquared,
+            model.rsquared_adj
+        )
 
 
 if __name__=="__main__":
