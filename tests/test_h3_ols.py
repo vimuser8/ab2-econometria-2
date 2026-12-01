@@ -23,5 +23,4 @@ def test_h3_severity_interaction_matches_table_a15(interaction, expected):
         data=ms_df,
     ).fit(cov_type="cluster", cov_kwds={"groups": ms_df["incident_id"]})
 
-    if expected is not None:
-        assert model.params[interaction] == pytest.approx(expected, abs=1e-3)
+    assert model.params[interaction] == pytest.approx(expected, abs=1e-3)
