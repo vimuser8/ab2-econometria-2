@@ -37,8 +37,7 @@ def main():
                 "y ~ affected + log_pre_tvl + C(incident_id)", data=df
             ).fit(cov_type="cluster", cov_kwds={"groups": df["incident_id"]})
 
-            # Uncomment the line below to see full results for each model.
-            #print(model.summary())
+            print(model.summary().tables[0])
     
             logger.info(
                 "%s CAF[0,%d]: n=%d coef=%.4f se=%.4f p=%.2g R²=%.4f Adj. R²=%.4f",
